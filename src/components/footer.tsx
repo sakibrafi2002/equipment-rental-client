@@ -39,9 +39,13 @@ export default function Footer() {
     <footer className="border-t bg-muted/40">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
-          <Link href="/" className="flex items-center gap-2 text-lg font-bold">
-            <Wrench className="h-6 w-6 text-primary" />
-            {SITE_NAME}
+          <Link href="/" className="flex items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#111827] text-primary ring-1 ring-border">
+              <Wrench className="h-5 w-5" />
+            </span>
+            <span className="font-heading text-2xl font-bold uppercase tracking-wide">
+              {SITE_NAME}
+            </span>
           </Link>
           <p className="text-sm text-muted-foreground">{SITE_TAGLINE}</p>
         </div>
@@ -51,7 +55,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm text-muted-foreground">
             {QUICK_LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-primary">
+                <Link href={link.href} className="hover:text-foreground hover:underline">
                   {link.label}
                 </Link>
               </li>
@@ -64,7 +68,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm text-muted-foreground">
             {SUPPORT_LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-primary">
+                <Link href={link.href} className="hover:text-foreground hover:underline">
                   {link.label}
                 </Link>
               </li>
@@ -90,7 +94,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Follow us on X"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border hover:text-primary"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border hover:bg-primary hover:text-primary-foreground"
           >
             <XLogo className="h-4 w-4" />
           </a>

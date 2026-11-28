@@ -10,6 +10,7 @@ import { getDashboardPath } from "@/lib/roles";
 import { SITE_NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
+import ThemeToggle from "@/components/theme-toggle";
 import {
   Sheet,
   SheetContent,
@@ -74,9 +75,13 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2 text-lg font-bold">
-          <Wrench className="h-6 w-6 text-primary" />
-          {SITE_NAME}
+        <Link href="/" className="flex items-center gap-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#111827] text-primary ring-1 ring-border">
+            <Wrench className="h-5 w-5" />
+          </span>
+          <span className="font-heading text-2xl font-bold uppercase tracking-wide">
+            {SITE_NAME}
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
@@ -85,8 +90,10 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-primary",
-                isActive(link.href) ? "text-primary" : "text-muted-foreground"
+                "text-sm font-medium transition-colors hover:text-foreground",
+                isActive(link.href)
+                  ? "text-foreground underline decoration-primary decoration-2 underline-offset-8"
+                  : "text-muted-foreground",
               )}
             >
               {link.label}
@@ -94,17 +101,22 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">{authButtons}</div>
+        <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
+          {authButtons}
+        </div>
 
-        <Button
-          variant="outline"
-          size="icon"
-          className="md:hidden"
-          aria-label="Open menu"
-          onClick={() => setMenuOpen(true)}
-        >
-          <Menu className="h-5 w-5" />
-        </Button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Open menu"
+            onClick={() => setMenuOpen(true)}
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+        </div>
 
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetContent side="right" className="w-72">
@@ -119,7 +131,9 @@ export default function Navbar() {
                   onClick={() => setMenuOpen(false)}
                   className={cn(
                     "text-base font-medium",
-                    isActive(link.href) ? "text-primary" : "text-muted-foreground"
+                    isActive(link.href)
+                      ? "font-semibold text-foreground"
+                      : "text-muted-foreground",
                   )}
                 >
                   {link.label}
