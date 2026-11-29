@@ -6,7 +6,7 @@ export default function EquipmentDetailsSkeleton() {
       <div className="mx-auto max-w-7xl space-y-8 px-4">
         <Skeleton className="h-5 w-48" />
         <div className="grid gap-8 lg:grid-cols-2">
-          <Skeleton className="aspect-[4/3] w-full rounded-xl" />
+          <Skeleton className="aspect-4/3 w-full rounded-xl" />
           <div className="space-y-4">
             <Skeleton className="h-6 w-40" />
             <Skeleton className="h-10 w-3/4" />

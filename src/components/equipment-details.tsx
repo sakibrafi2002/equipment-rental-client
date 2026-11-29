@@ -134,7 +134,7 @@ export default function EquipmentDetails({ id }: { id: string }) {
         </Link>
 
         <div className="grid gap-8 lg:grid-cols-2">
-          <div className="aspect-[4/3] overflow-hidden rounded-xl border bg-muted">
+          <div className="aspect-4/3 overflow-hidden rounded-xl border bg-muted">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={equipment.image}
