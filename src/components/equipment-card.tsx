@@ -25,7 +25,7 @@ export default function EquipmentCard({
 
   return (
     <Card className="h-full gap-4 overflow-hidden pt-0 transition-shadow hover:shadow-lg">
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+      <div className="relative aspect-4/3 w-full overflow-hidden bg-muted">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={equipment.image}
