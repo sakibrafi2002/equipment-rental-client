@@ -24,3 +24,12 @@ export interface EquipmentItem {
   };
   createdAt: string;
 }
+
+
+export interface EquipmentListResponse {
+  items: EquipmentItem[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}

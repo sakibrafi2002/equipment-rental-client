@@ -4,21 +4,23 @@ export default function SectionHeading({
   title,
   subtitle,
   inverted = false,
+  as: Heading = "h2",
 }: {
   title: string;
   subtitle?: string;
   inverted?: boolean;
+  as?: "h1" | "h2";
 }) {
   return (
     <div className="mx-auto mb-10 max-w-2xl text-center">
-      <h2
+      <Heading
         className={cn(
           "text-3xl font-bold tracking-tight sm:text-4xl",
           inverted && "text-white"
         )}
       >
         {title}
-      </h2>
+      </Heading>
       <div className="mx-auto mt-3 h-1 w-16 rounded bg-primary" />
       {subtitle && (
         <p
