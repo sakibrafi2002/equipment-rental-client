@@ -11,7 +11,7 @@ export const CATEGORIES = [
 
 export const RENTAL_TYPES: readonly RentalType[] = ["Daily", "Weekly", "Monthly"];
 
-const UNIT: Record<RentalType, string> = {
+export const UNIT: Record<RentalType, string> = {
   Daily: "day",
   Weekly: "week",
   Monthly: "month",
