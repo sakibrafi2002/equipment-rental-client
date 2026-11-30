@@ -48,3 +48,9 @@ export function formatDate(dateString: string): string {
     dateStyle: "medium",
   });
 }
+
+export function countDays(startDate: string, endDate: string): number {
+  const start = new Date(`${startDate}T00:00:00Z`).getTime();
+  const end = new Date(`${endDate}T00:00:00Z`).getTime();
+  return Math.round((end - start) / DAY_MS) + 1;
+}

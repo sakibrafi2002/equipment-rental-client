@@ -20,3 +20,5 @@ export const UNIT: Record<RentalType, string> = {
 export function formatPrice(price: number, rentalType: RentalType): string {
   return `$${price.toLocaleString("en-US")} / ${UNIT[rentalType]}`;
 }
+
+export const CONDITIONS = ["New", "Like New", "Excellent", "Good", "Fair"] as const;

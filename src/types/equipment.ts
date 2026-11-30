@@ -33,3 +33,19 @@ export interface EquipmentListResponse {
   limit: number;
   totalPages: number;
 }
+
+
+export interface EquipmentPayload {
+  name: string;
+  description: string;
+  category: string;
+  location: string;
+  rentalPrice: number;
+  rentalType: RentalType;
+  availableQuantity: number;
+  condition: string;
+  brand: string;
+  model: string;
+  image: string;
+  rentalTerms: string;
+}
