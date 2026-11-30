@@ -1,15 +1,12 @@
-import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
-
 export const instant = false;
 
 export default function OwnerDashboardPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="text-2xl font-bold">Owner dashboard (coming soon)</h1>
-      <Link href="/" className={buttonVariants({ variant: "outline" })}>
-        Back to home
-      </Link>
-    </main>
+    <div className="rounded-xl border bg-card p-8 text-center">
+      <h2 className="text-2xl font-bold">Owner overview</h2>
+      <p className="mt-2 text-muted-foreground">
+        Your analytics and charts are coming soon.
+      </p>
+    </div>
   );
 }
