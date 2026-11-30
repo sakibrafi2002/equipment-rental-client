@@ -3,9 +3,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type PageItem = number | "ellipsis-start" | "ellipsis-end";
+export type PageItem = number | "ellipsis-start" | "ellipsis-end";
 
-function getPageItems(current: number, total: number): PageItem[] {
+export function getPageItems(current: number, total: number): PageItem[] {
   if (total <= 7) {
     return Array.from({ length: total }, (_, index) => index + 1);
   }
