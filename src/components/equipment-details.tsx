@@ -13,12 +13,8 @@ import EquipmentDetailsSkeleton from "@/components/equipment-details-skeleton";
 import Reveal from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import BookingModal from "@/components/booking-modal";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 type LoadState = "loading" | "ready" | "notfound" | "error";
 
@@ -40,6 +36,7 @@ export default function EquipmentDetails({ id }: { id: string }) {
   const [equipment, setEquipment] = useState<EquipmentItem | null>(null);
   const [isFavorite, setIsFavorite] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
 
   useEffect(() => {
     if (isPending) return;
@@ -94,7 +91,9 @@ export default function EquipmentDetails({ id }: { id: string }) {
       return;
     }
 
-    toast.success(isFavorite ? "Removed from favorites." : "Added to favorites.");
+    toast.success(
+      isFavorite ? "Removed from favorites." : "Added to favorites.",
+    );
     setIsFavorite(!isFavorite);
   };
 
@@ -106,7 +105,9 @@ export default function EquipmentDetails({ id }: { id: string }) {
     return (
       <section className="flex flex-col items-center gap-4 px-4 py-24 text-center">
         <h1 className="text-3xl font-bold">
-          {state === "notfound" ? "Equipment not found" : "Something went wrong"}
+          {state === "notfound"
+            ? "Equipment not found"
+            : "Something went wrong"}
         </h1>
         <p className="max-w-md text-muted-foreground">
           {state === "notfound"
@@ -183,7 +184,7 @@ export default function EquipmentDetails({ id }: { id: string }) {
                 <Button
                   size="lg"
                   disabled={!available}
-                  onClick={() => toast.info("Booking opens in the next step.")}
+                  onClick={() => setBookingOpen(true)}
                 >
                   Book Now
                 </Button>
@@ -194,7 +195,9 @@ export default function EquipmentDetails({ id }: { id: string }) {
                   aria-pressed={isFavorite}
                   onClick={toggleFavorite}
                 >
-                  <Heart className={cn("h-5 w-5", isFavorite && "fill-current")} />
+                  <Heart
+                    className={cn("h-5 w-5", isFavorite && "fill-current")}
+                  />
                   {isFavorite ? "Remove from Favorites" : "Add to Favorites"}
                 </Button>
               </div>
@@ -250,7 +253,9 @@ export default function EquipmentDetails({ id }: { id: string }) {
         <Reveal>
           <Card>
             <CardHeader>
-              <CardTitle className="text-2xl">Rental Terms and Conditions</CardTitle>
+              <CardTitle className="text-2xl">
+                Rental Terms and Conditions
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="whitespace-pre-line text-muted-foreground">
@@ -260,6 +265,14 @@ export default function EquipmentDetails({ id }: { id: string }) {
           </Card>
         </Reveal>
       </div>
+
+      {isCustomer && (
+        <BookingModal
+          equipment={equipment}
+          open={bookingOpen}
+          onOpenChange={setBookingOpen}
+        />
+      )}
     </section>
   );
 }
