@@ -54,3 +54,12 @@ export function countDays(startDate: string, endDate: string): number {
   const end = new Date(`${endDate}T00:00:00Z`).getTime();
   return Math.round((end - start) / DAY_MS) + 1;
 }
+
+// "2026-11" becomes "Nov 26"
+export function formatMonth(month: string): string {
+  return new Date(`${month}-01T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    year: "2-digit",
+    timeZone: "UTC",
+  });
+}
