@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { getDashboardPath, type Role } from "@/lib/roles";
+import PageLoader from "@/components/page-loader";
 
 export default function AuthGuard({
   role,
@@ -29,11 +30,7 @@ export default function AuthGuard({
   }, [isPending, session, role, router]);
 
   if (!allowed) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-muted-foreground">Loading...</p>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   return <>{children}</>;
