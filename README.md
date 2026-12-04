@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Equipment Rental Platform (Client)
 
-## Getting Started
+A marketplace where owners list equipment and customers search, book and pay for rentals. This is the **Next.js client**. The Express API lives in a separate repository.
 
-First, run the development server:
+**Live site:** https://equipment-rental-server-3ppr.vercel.app/  
+**Server repository:** https://github.com/sakibrafi2002/equipment-rental-server  
+**Server (API) URL:** https://equipment-rental-server-nine.vercel.app/  
+
+## Purpose
+
+Rent the right equipment, or put idle equipment to work. Customers find equipment by category, location and price, book exact dates and pay securely. Owners manage listings and rentals. Admins approve listings and oversee the platform.
+
+## Demo accounts
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@example.com | Admin123 |
+| Owner | owner@example.com | Owner123 |
+| Customer | customer@example.com | Customer123 |
+
+Payments run in Stripe test mode. Use card `4242 4242 4242 4242`, any future expiry, any CVC.
+
+## Key features
+
+- Email/password and Google login (BetterAuth) with JWT-based API access and role-based access (Customer, Owner, Admin)
+- Home page with an animated banner, featured equipment, categories, how it works, why choose us and customer reviews (Framer Motion)
+- All Equipment page with server-side search, filters, sorting and pagination
+- Private equipment details page, favorites, and a booking modal with a live price estimate
+- Stripe Checkout payment with payment success and cancelled pages
+- Customer dashboard: My Rentals (paginated), Favorites, Profile
+- Owner dashboard: Add/Update/Delete equipment, equipment rentals, analytics with charts
+- Admin dashboard: users and roles, equipment approval, all rentals, analytics with charts
+- Image upload with imgbb, dark and light theme (saved in local storage), fully responsive
+- Custom loading, 404 and error pages
+
+## Tech stack and npm packages
+
+Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui (Radix UI), better-auth, @better-auth/mongo-adapter, mongodb, framer-motion, recharts, lucide-react, sonner, next-themes, clsx, tailwind-merge, class-variance-authority.
+
+See `package.json` for the full list and versions.
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in the values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create the demo accounts once with `npm run seed`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See `.env.example` for the names: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_IMGBB_API_KEY`, `MONGODB_URI`, `DB_NAME`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`. No real keys are stored in this repository.
 
-## Learn More
+## Credits
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Banner photo by PHOTOGRAPHER NAME on Unsplash/Pexels. Sample equipment, reviews and accounts are demo data.
