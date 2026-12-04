@@ -52,7 +52,7 @@ export default function Faq() {
         />
       </Reveal>
       <Reveal>
-        <Accordion type="single" collapsible className="rounded-xl border bg-card px-6">
+        <Accordion className="rounded-xl border bg-card px-6">
           {FAQS.map((faq) => (
             <AccordionItem key={faq.question} value={faq.question}>
               <AccordionTrigger className="text-left text-base">
